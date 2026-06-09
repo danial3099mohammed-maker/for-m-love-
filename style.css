@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* الصورة تصبح خلفية ولكن مع تكيف أفضل للهاتف */
+    background: url('photo.jpg') no-repeat center center fixed;
+    background-size: cover; /* أو يمكن استخدام contain لتصغيرها، لكن cover أفضل للهواتف */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* طبقة شفافة لتخفيف سطوع الصورة (اختياري) */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* أغمق قليلاً ليظهر النص */
+    z-index: 0;
+}
+
+/* المربع (الخلفية سوداء) */
+#lock-screen, #messages-screen {
+    position: relative;
+    z-index: 1;
+    background: #000000;  /* أسود خالص */
+    padding: 2rem;
+    border-radius: 30px;
+    text-align: center;
+    width: 85%;
+    max-width: 400px;     /* مناسب للهاتف */
+    direction: rtl;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    border: 1px solid #ff99aa; /* حدود وردية خفيفة */
+}
+
+.lock-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.lock-icon {
+    font-size: 3rem;
+}
+
+/* النص الرئيسي باللون الوردي */
+h2 {
+    font-size: 1.7rem;
+    color: #ffb3c6;  /* وردي فاتح */
+    margin-bottom: 5px;
+}
+
+/* النصوص الأخرى */
+p, .error, #message-text {
+    color: #ffb3c6;
+}
+
+input {
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 40px;
+    border: 2px solid #ff4d6d;
+    text-align: center;
+    outline: none;
+    background: #222;
+    color: white;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    border-radius: 40px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c9184a;
+    transform: scale(1.02);
+}
+
+.error {
+    color: #ff99aa;
+    font-size: 0.9rem;
+}
+
+#message-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: #111;
+    padding: 20px;
+    border-radius: 25px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffb3c6;
+}
+
+#next {
+    font-size: 1.2rem;
+    padding: 10px 30px;
+}
+
+/* تحسين للهواتف: جعل المربع يأخذ مساحة مناسبة */
+@media (max-width: 600px) {
+    #lock-screen, #messages-screen {
+        width: 90%;
+        padding: 1.5rem;
+    }
+    h2 {
+        font-size: 1.5rem;
+    }
+    #message-text {
+        font-size: 1.3rem;
+        padding: 15px;
+    }
+}
